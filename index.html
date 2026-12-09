@@ -30,6 +30,7 @@ a.btn{display:inline-block;margin-top:16px;padding:11px 22px;border-radius:12px;
   var q = new URLSearchParams(location.search);
   var k = q.get('k') || '';
   var p = q.get('p') || '';
+  var c = q.get('c') || q.get('cat') || '';
   var tried = 0;
   function fail(){
     document.getElementById('sp').className = 'hide';
@@ -48,7 +49,8 @@ a.btn{display:inline-block;margin-top:16px;padding:11px 22px;border-radius:12px;
         var base = (d.base || '').replace(/\/+$/, '');
         if (!base) throw new Error('no base');
         location.replace(base + (k ? '/s/' + encodeURIComponent(k) : '/')
-          + ((k && p) ? '?p=' + encodeURIComponent(p) : ''));
+          + ((k && p) ? '?p=' + encodeURIComponent(p)
+                      : ((k && c) ? '?c=' + encodeURIComponent(c) : '')));
       })
       .catch(function(){
         if (tried < 2) { setTimeout(go, 800); } else { fail(); }
