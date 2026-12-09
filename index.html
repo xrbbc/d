@@ -31,6 +31,7 @@ a.btn{display:inline-block;margin-top:16px;padding:11px 22px;border-radius:12px;
   var k = q.get('k') || '';
   var p = q.get('p') || '';
   var c = q.get('c') || q.get('cat') || '';
+  var g = q.get('g') || '';
   var tried = 0;
   function fail(){
     document.getElementById('sp').className = 'hide';
@@ -48,9 +49,11 @@ a.btn{display:inline-block;margin-top:16px;padding:11px 22px;border-radius:12px;
       .then(function(d){
         var base = (d.base || '').replace(/\/+$/, '');
         if (!base) throw new Error('no base');
-        location.replace(base + (k ? '/s/' + encodeURIComponent(k) : '/')
-          + ((k && p) ? '?p=' + encodeURIComponent(p)
-                      : ((k && c) ? '?c=' + encodeURIComponent(c) : '')));
+        var qs = '';
+        if (k && p) { qs = '?p=' + encodeURIComponent(p); }
+        else if (k && g) { qs = '?g=' + encodeURIComponent(g); }
+        else if (k && c) { qs = '?c=' + encodeURIComponent(c); }
+        location.replace(base + (k ? '/s/' + encodeURIComponent(k) : '/') + qs);
       })
       .catch(function(){
         if (tried < 2) { setTimeout(go, 800); } else { fail(); }
