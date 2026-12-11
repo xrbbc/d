@@ -1,5 +1,5 @@
 {
-  "base": "https://read-list-none-heather.trycloudflare.com",
+  "base": "https://indexes-podcast-deutschland-mortgages.trycloudflare.com",
   "note": "改这一行就行：base 换成当前公网地址（不带结尾斜杠），保存后顾客刷新就生效",
-  "ts": "2026-12-09 12:31"
+  "ts": "2026-12-11 10:52"
 }
